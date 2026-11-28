@@ -1,40 +1,39 @@
 # queue-wa-bot
 
-**Bot WhatsApp sistem antrian (queue)** — mengelola antrian percakapan antara user dan admin CS melalui WhatsApp, dengan allocasi admin, timeout, dan warning otomatis. Dibangun dengan TypeScript, `whatsapp-web.js`, Prisma + SQLite.
+A **WhatsApp queue system bot** that manages the conversation queue between users and admin/CS agents over WhatsApp, with admin allocation, timeouts, and automatic warnings. Built with TypeScript, `whatsapp-web.js`, Prisma, and SQLite.
 
-## Fitur
+## Features
 
-- Antrian otomatis: user masuk queue, dialokasikan ke admin yang tersedia
-- Timeout respons user (default 300 detik, configurable) + warning sebelum timeout
-- Status layanan online/offline (`AdminState`)
-- Background service untuk pengecekan periodik
-- Graceful shutdown (SIGINT) — cleanup background task & koneksi DB
-- Logging terstruktur dengan level configurable
+- Automatic queueing: users join the queue and are allocated to an available admin
+- User response timeout (default 300 seconds, configurable) with a warning before timeout
+- Service online/offline status (`AdminState`)
+- Background service for periodic checks
+- Graceful shutdown (SIGINT): stops background tasks and disconnects the database
+- Structured logging with a configurable level
 - Process management via PM2 (`ecosystem.config.cjs`)
 
-## Teknologi
+## Tech Stack
 
-| Komponen | Teknologi |
+| Component | Technology |
 |---|---|
-| Bahasa | TypeScript |
+| Language | TypeScript |
 | WhatsApp | whatsapp-web.js |
 | Database | SQLite via Prisma |
-| Logging | winstone/pino-class logger (lihat `src/core/logger.ts`) |
 | Process | PM2 |
 
-## Prasyarat
+## Prerequisites
 
 - Node.js 18+
-- Google Chrome/Chromium (dependensi puppeteer)
+- Google Chrome/Chromium (puppeteer dependency)
 
-## Instalasi
+## Installation
 
 ```bash
-pnpm install       # atau npm install
+pnpm install       # or npm install
 cp .env.example .env
 ```
 
-Konfigurasi `.env`:
+Configure `.env`:
 
 ```env
 LOG_LEVEL=debug
@@ -43,33 +42,33 @@ DATABASE_URL="file:./prisma/dev.db"
 USER_RESPONSE_TIMEOUT_SECONDS=300
 ```
 
-Migrasi database:
+Run migrations:
 
 ```bash
 npx prisma migrate dev
 ```
 
-## Menjalankan
+## Running
 
 ```bash
 npm run dev        # development
-npm start          # production (dari src/index.ts / dist)
-# atau via PM2:
+npm start          # production
+# or via PM2:
 pm2 start ecosystem.config.cjs
 ```
 
-Scan QR code di terminal untuk login WhatsApp.
+Scan the QR code shown in the terminal to log in to WhatsApp.
 
-## Skema Database (ringkas)
+## Database Schema (summary)
 
-- `Admin` — daftar admin CS (nama unik)
-- `QueueItem` — user dalam antrian (userId, admin yang ditugaskan, status timeout)
-- `AdminState` — status layanan (online/offline)
+- `Admin`: list of CS admins (unique name)
+- `QueueItem`: users in the queue (userId, assigned admin, timeout state)
+- `AdminState`: service status (online/offline)
 
-## Catatan
+## Notes
 
-- **Bukan official WhatsApp API** — risiko banned nomor ada pada penggunaan automation ini
+- **Not an official WhatsApp API**. Automation like this carries a risk of the number being banned.
 
-## Lisensi
+## License
 
-Tidak ada lisensi yang dideklarasikan.
+No license declared.
